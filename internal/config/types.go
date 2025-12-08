@@ -14,6 +14,18 @@ type PersonaManagement struct {
 	Personas       map[string]PersonaConfig `mapstructure:"personas"`
 }
 
+type SoftwareConfig struct {
+	Path string `mapstructure:"path"`
+}
+
+type AIConfig struct {
+	Gemini struct {
+		APIKey string `mapstructure:"api_key"`
+	} `mapstructure:"gemini"`
+}
+
 type Config struct {
-	PersonaManagement PersonaManagement `mapstructure:"persona_management"`
+	PersonaManagement PersonaManagement         `mapstructure:"persona_management"`
+	Software          map[string]SoftwareConfig `mapstructure:"software"`
+	AI                AIConfig                  `mapstructure:"ai"`
 }
