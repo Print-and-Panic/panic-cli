@@ -36,7 +36,7 @@ func (m *MockSystem) SetTheme(theme string) error {
 	return nil
 }
 
-func (m *MockSystem) SetWallpaper(path string) error {
-	fmt.Printf("🔍 [DRY-RUN] Setting Wallpaper to: '%s'\n", path)
-	return nil
+func (m *MockSystem) GetTheme() (string, error) {
+	fmt.Println("🔍 [DRY-RUN] Retrieving current KDE Theme (Mocked)")
+	return "Mock Theme", nil
 }

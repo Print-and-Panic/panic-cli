@@ -41,5 +41,15 @@ func validatePersona() error {
 		}
 	}
 
+	currentTheme, err := system.CurrentSystem.GetTheme()
+	if err != nil {
+		return fmt.Errorf("failed to get theme: %v", err)
+	}
+
+	fmt.Printf("Current Theme: '%s'\n", currentTheme)
+	if currentTheme != persona.KdeTheme {
+		return fmt.Errorf("theme mismatch")
+	}
+
 	return nil
 }

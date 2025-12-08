@@ -44,13 +44,10 @@ var setCmd = &cobra.Command{
 
 		fmt.Printf("🎭 Switching to: %s\n", targetName)
 
-		// Execute Logic
-		err := system.CurrentSystem.SetGitIdentity(git.GitIdentity{
-			Name:  persona.GitName,
-			Email: persona.GitEmail,
-		})
+		err := setPersona(persona)
 		if err != nil {
-			fmt.Printf("❌ Failed to set Git Identity: %v\n", err)
+			fmt.Printf("❌ %s\n", err)
+			os.Exit(1)
 		}
 
 		// Verify the active identity (checks for local overrides, env vars, etc.)
@@ -60,14 +57,28 @@ var setCmd = &cobra.Command{
 			os.Exit(1)
 		}
 
-		err = system.CurrentSystem.SetTheme(persona.KdeTheme)
-		if err != nil {
-			fmt.Printf("❌ Failed to set KDE Theme: %v\n", err)
-		}
-
 	},
 }
 
 func init() {
 	PersonaCmd.AddCommand(setCmd)
+}
+
+func setPersona(persona config.PersonaConfig) error {
+	// Execute Logic
+	err := system.CurrentSystem.SetGitIdentity(git.GitIdentity{
+		Name:  persona.GitName,
+		Email: persona.GitEmail,
+	})
+	if err != nil {
+		fmt.Printf("❌ Failed to set Git Identity: %v\n", err)
+	}
+
+	err = system.CurrentSystem.SetTheme(persona.KdeTheme)
+	if err != nil {
+		fmt.Printf("❌ Failed to set KDE Theme: %v\n", err)
+	}
+
+	return nil
+
 }

@@ -10,7 +10,7 @@ type GitIdentityProvider interface {
 
 type ThemeHandler interface {
 	SetTheme(theme string) error
-	SetWallpaper(path string) error
+	GetTheme() (string, error)
 }
 
 type System interface {
