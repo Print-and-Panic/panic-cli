@@ -6,6 +6,7 @@ import (
 
 	"github.com/Print-and-Panic/panic-cli/internal/config"
 	"github.com/Print-and-Panic/panic-cli/internal/git"
+	"github.com/Print-and-Panic/panic-cli/internal/platform"
 	"github.com/Print-and-Panic/panic-cli/internal/system"
 	"github.com/spf13/cobra"
 	"github.com/spf13/viper"
@@ -77,6 +78,13 @@ func setPersona(persona config.PersonaConfig) error {
 	err = system.CurrentSystem.SetTheme(persona.KdeTheme)
 	if err != nil {
 		fmt.Printf("❌ Failed to set KDE Theme: %v\n", err)
+	}
+
+	if sc, ok := system.CurrentSystem.(platform.StudioController); ok && persona.StudioPreset != "" {
+		err = sc.ApplyStudioPreset(persona.StudioPreset)
+		if err != nil {
+			fmt.Printf("❌ Failed to apply Studio Preset: %v\n", err)
+		}
 	}
 
 	return nil

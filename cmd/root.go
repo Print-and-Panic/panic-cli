@@ -23,7 +23,7 @@ var RootCmd = &cobra.Command{
 			system.CurrentSystem = &platform.MockSystem{}
 			fmt.Println("⚠️  Running in DRY-RUN mode. No changes will be applied.")
 		} else {
-			system.CurrentSystem = &platform.LinuxKDE{}
+			system.CurrentSystem = &platform.PersonalRig{}
 		}
 	},
 }

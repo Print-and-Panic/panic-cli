@@ -17,3 +17,7 @@ type System interface {
 	GitIdentityProvider
 	ThemeHandler
 }
+
+type StudioController interface {
+	ApplyStudioPreset(string) error
+}
